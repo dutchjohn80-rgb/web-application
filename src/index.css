@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #f8fafc;
+  color: #0f172a;
+  @apply font-sans antialiased;
+  @apply dark:bg-[#0b1120] dark:text-white;
+  overflow-x: hidden;
+  font-display: swap;
+}
+
+/* Performance optimizations */
+* {
+  box-sizing: border-box;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+#root {
+  @apply min-h-screen;
+}
+
+a {
+  @apply transition-colors;
+}
+
+::selection {
+  background: #ff4d5a;
+  color: #ffffff;
+}
+
+.section-shell {
+  @apply px-4 py-16 sm:px-6 sm:py-20 lg:px-10;
+}
+
+.section-panel {
+  @apply border border-slate-200/80 bg-white/85 shadow-[0_24px_80px_rgba(15,23,42,0.08)] backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.04] dark:shadow-[0_24px_80px_rgba(0,0,0,0.22)];
+}
+
+.section-label {
+  color: #ff4d5a;
+  @apply text-xs font-bold uppercase tracking-[0.32em];
+}
+
+.section-title {
+  @apply mt-4 text-4xl font-semibold tracking-tight text-slate-950 dark:text-white sm:text-5xl lg:text-6xl;
+}
+
+.section-copy {
+  color: #6b7280;
+  @apply mx-auto mt-5 max-w-3xl text-base leading-8 sm:text-lg dark:text-slate-300;
+}
+
+.chip-label {
+  @apply inline-flex rounded-md px-4 py-2 text-xs font-bold uppercase tracking-[0.22em];
+  background: #fff1f2;
+  color: #e11d48;
+  @apply dark:bg-rose-500/10 dark:text-rose-300;
+}
+
+.pill-badge {
+  @apply inline-flex rounded-md px-5 py-2 text-sm font-bold uppercase tracking-[0.14em];
+  background: #f05366;
+  color: white;
+  @apply dark:bg-[#f05366];
+}
+
+.surface-card {
+  @apply rounded-lg border border-slate-200 bg-white shadow-[0_18px_55px_rgba(15,23,42,0.08)] transition duration-300 dark:border-white/10 dark:bg-slate-900/70 dark:shadow-[0_18px_55px_rgba(0,0,0,0.22)];
+}
+
+.icon-tile {
+  @apply flex h-12 w-12 items-center justify-center rounded-lg bg-rose-500 text-xl text-white shadow-[0_14px_30px_rgba(244,63,94,0.24)];
+}
+
+.hero-caret {
+  animation: heroBlink 0.9s steps(1) infinite;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes heroBlink {
+  0%,
+  48% {
+    opacity: 1;
+  }
+  49%,
+  100% {
+    opacity: 0;
+  }
+}
